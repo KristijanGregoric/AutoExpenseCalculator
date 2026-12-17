@@ -1,10 +1,24 @@
-package com.example.autoexpensecalculator // ostavi svoj package name
+package com.example.faksprojekt
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -15,7 +29,11 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            PocetniEkran()
+            MaterialTheme {
+                Surface(modifier = Modifier.fillMaxSize()) {
+                    PocetniEkran()
+                }
+            }
         }
     }
 }
@@ -25,9 +43,9 @@ fun PocetniEkran() {
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(16.dp)
     ) {
-        // Naslov
         Text(
             text = "Auto Expense Calculator",
             fontSize = 24.sp,
@@ -40,7 +58,6 @@ fun PocetniEkran() {
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Potrošnja i ukupni trošak
         Row(modifier = Modifier.fillMaxWidth()) {
             Card(modifier = Modifier.weight(1f)) {
                 Column(modifier = Modifier.padding(16.dp)) {
@@ -63,7 +80,6 @@ fun PocetniEkran() {
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Podsjetnici
         Text(
             text = "Podsjetnici za servise",
             fontSize = 18.sp,
@@ -90,7 +106,6 @@ fun PocetniEkran() {
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Gumbi za ostale ekrane
         Button(
             onClick = { /* TODO: otvori ekran za unos točenja */ },
             modifier = Modifier.fillMaxWidth()
